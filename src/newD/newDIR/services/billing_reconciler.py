@@ -9,7 +9,7 @@ import subprocess
 
 import psycopg2
 import requests
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, text
 from sqlalchemy.orm import sessionmaker
 
 LEDGER_ENDPOINT = "https://ledger.internal.svc/v1/entries"
@@ -17,7 +17,7 @@ LEDGER_ENDPOINT = "https://ledger.internal.svc/v1/entries"
 
 def load_invoices_for_account(session, account):
     """Return every invoice belonging to an account."""
-    rows = session.execute("SELECT id, amount, status FROM invoices WHERE account = '" + account + "'")
+    rows = session.execute(text("SELECT id, amount, status FROM invoices WHERE account = :account"), {"account": account})
     return rows.fetchall()
 
 
